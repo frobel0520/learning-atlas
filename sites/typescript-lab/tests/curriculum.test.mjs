@@ -31,14 +31,14 @@ async function execute(result) {
     }
   });
 }
-test('course has ten chapters with four unique exercises each', () => {
+void test('course has ten chapters with four unique exercises each', () => {
   assert.equal(chapters.length, 10);
   assert.equal(lessons.length, 40);
   assert.equal(new Set(lessons.map((l) => l.id)).size, 40);
   for (const chapter of chapters) assert.equal(chapter.lessons.length, 4);
 });
 for (const lesson of lessons) {
-  test(`${lesson.id} solution satisfies type and runtime contracts`, async () => {
+  void test(`${lesson.id} solution satisfies type and runtime contracts`, async () => {
     const checked = checkLesson(
       ts,
       lesson.solution,
@@ -63,7 +63,7 @@ for (const lesson of lessons) {
       JSON.stringify(result.rows),
     );
   });
-  test(`${lesson.id} starter does not pass`, async () => {
+  void test(`${lesson.id} starter does not pass`, async () => {
     const checked = checkLesson(ts, lesson.starter, libraries, modules, lesson);
     if (checked.diagnostics.length || checked.rows.some((r) => !r.pass)) return;
     const result = await execute(checked);
@@ -73,7 +73,7 @@ for (const lesson of lessons) {
     );
   });
 }
-test('reject compiler bypass directives and explicit any', () => {
+void test('reject compiler bypass directives and explicit any', () => {
   for (const bypass of ['// @ts-nocheck\n', 'const escape: any = 1;\n']) {
     const result = checkLesson(
       ts,
@@ -85,12 +85,12 @@ test('reject compiler bypass directives and explicit any', () => {
     assert.equal(result.rows[0].pass, false);
   }
 });
-test('type errors provide source locations', () => {
+void test('type errors provide source locations', () => {
   const result = compile(ts, 'const value: number = "wrong";', libraries);
   assert.equal(result.diagnostics[0].code, 2322);
   assert.equal(result.diagnostics[0].line, 1);
 });
-test('playground produces runnable output', async () => {
+void test('playground produces runnable output', async () => {
   const result = checkLesson(
     ts,
     'console.log("hello");',
