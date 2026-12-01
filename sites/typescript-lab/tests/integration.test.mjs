@@ -24,7 +24,7 @@ const importTs = async (path) => {
   );
 };
 const { parseProgress } = await importTs('lib/storage.ts');
-test('storage restores known drafts, removes unknown ids and duplicate completions', () => {
+void test('storage restores known drafts, removes unknown ids and duplicate completions', () => {
   const value = parseProgress(
     JSON.stringify({
       drafts: { '01-01': 'const x=1;', evil: 'x' },
@@ -41,7 +41,7 @@ test('storage restores known drafts, removes unknown ids and duplicate completio
     language: 'Python',
   });
 });
-test('storage handles corrupt and hostile shapes', () => {
+void test('storage handles corrupt and hostile shapes', () => {
   for (const value of [
     '{',
     'null',
@@ -54,7 +54,7 @@ test('storage handles corrupt and hostile shapes', () => {
     assert.deepEqual(state.completed, []);
   }
 });
-test('compiler worker loads real standard-library dependency graph and checks a module lesson', async () => {
+void test('compiler worker loads real standard-library dependency graph and checks a module lesson', async () => {
   let resolve;
   const output = new Promise((r) => {
     resolve = r;
@@ -93,7 +93,7 @@ test('compiler worker loads real standard-library dependency graph and checks a 
   assert.equal(result.diagnostics.length, 0);
   assert.ok(result.rows.every((r) => r.pass));
 });
-test('runtime host isolates the frame, validates message source and cleans up on completion', async () => {
+void test('runtime host isolates the frame, validates message source and cleans up on completion', async () => {
   const old = {
     window: globalThis.window,
     document: globalThis.document,
@@ -178,7 +178,7 @@ test('runtime host isolates the frame, validates message source and cleans up on
     Object.assign(globalThis, old);
   }
 });
-test('runtime timeout terminates the frame and detaches listeners', async () => {
+void test('runtime timeout terminates the frame and detaches listeners', async () => {
   const old = {
     window: globalThis.window,
     document: globalThis.document,

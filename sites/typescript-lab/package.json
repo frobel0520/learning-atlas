@@ -17,7 +17,8 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
     "check": "npm run typecheck && npm test && npm run lint",
-    "pretest": "npm run prepare:assets"
+    "pretest": "npm run prepare:assets",
+    "test:browser": "node scripts/browser-test.mjs"
   },
   "dependencies": {
     "@base-ui/react": "1.7.0",
@@ -47,6 +48,7 @@
     "oxfmt": "0.74.0",
     "oxlint": "1.76.0",
     "oxlint-tsgolint": "7.0.2001",
+    "playwright-core": "1.64.1",
     "shadcn": "4.22.1",
     "tailwindcss": "4.2.1",
     "typescript": "5.9.3",
