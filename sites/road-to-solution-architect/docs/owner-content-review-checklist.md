@@ -27,7 +27,7 @@
 - [ ] [`m01-u04` HTTP 與 HTTPS：請求、回應與加密](https://frobel0520.github.io/learning-atlas/road-to-solution-architect/units/m01-u04/)（12 分鐘，`draft`）
 - [ ] [`m01-u05` CDN、反向代理與負載平衡](https://frobel0520.github.io/learning-atlas/road-to-solution-architect/units/m01-u05/)（12 分鐘，`draft`）
 
-## 模組 2 前端基礎（5 篇）
+## 模組 2 前端與瀏覽器（5 篇）
 
 - [ ] [`m02-u01` 瀏覽器怎麼把 HTML、CSS、JavaScript 變成畫面](https://frobel0520.github.io/learning-atlas/road-to-solution-architect/units/m02-u01/)（10 分鐘，`draft`）
 - [ ] [`m02-u02` 靜態網站、SPA、SSR：三種網站做法](https://frobel0520.github.io/learning-atlas/road-to-solution-architect/units/m02-u02/)（11 分鐘，`draft`）
