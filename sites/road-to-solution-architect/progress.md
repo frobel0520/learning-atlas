@@ -32,6 +32,10 @@
 - PWA（2026-11-08）：manifest、192／512／maskable 與 apple-touch 圖示；`npm run build` 後產生 `dist/sw.js`，預先快取全部頁面與資源，頁面先連網路、失敗才用快取。驗證：88 個單元測試、E2E 34 個通過（含離線開單元頁）；本機預覽確認 service worker 啟用、CSP 含 `worker-src`。
 - 寫作時注意：案例設定只用 `docs/curriculum.md` 第 4 節；SVG 寬 360、只用 d-* class；不寫產品或雲端服務名稱，除非附來源。
 
+## 2026-12-02 暖色主題
+
+- SWE Trial 採用暖紙色、金棕連結與金色按鈕，深色模式跟隨系統配色。同步調整導覽、作答狀態、架構圖與 PWA 主題色。 本機 89 項測試、34 項 E2E 通過。320／375／390／1280px × 淺／深色的 40 組頁面檢查無整頁溢位。
+
 ## 待辦
 
 - [x] 【中】新網址的正式效能量測（2026-11-20）：Lighthouse mobile 各 10 次全部通過，LCP p95 首頁 `842 ms`、模組頁 `846 ms`、單元頁 `880 ms`，CLS `0.000`，TBT p95 ≤ `194 ms`（容器 CPU 雜訊，見證據）；作答回饋 p95 `11.9 ms`（`docs/evidence/perf-20261120-pages.md`）。
