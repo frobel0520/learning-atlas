@@ -1,3 +1,6 @@
 packages:
   - apps/web
 
+
+overrides:
+  'pyodide>ws': 8.23.1
