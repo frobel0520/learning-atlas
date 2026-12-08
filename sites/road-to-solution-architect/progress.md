@@ -48,7 +48,7 @@
 
 ## 交接
 
-- 位置：`frobel0520/learning-atlas` 的 `sites/road-to-solution-architect/`，預設分支 `main`。下一階段開工前先確認第二階段開放對象與部署位置，並補齊產品級文件（`docs/02`、`docs/04` 與 `docs/03` 登入同步設計）。
+- 位置：`frobel0520/learning-atlas` 的 `sites/road-to-solution-architect/`，預設分支 `main`。下一階段開工前先確認第二階段開放對象與部署位置，並補齊產品級文件（`docs/02`、`docs/04` 與 `docs/03` 登入同步設計）。 兩項決策見[第二階段開放與同步選項](docs/phase-2-decision-options.md)。
 - 規則：先讀 repo 根目錄 `AGENTS.md`，再讀本目錄 `AGENTS.md`；接著讀 `docs/01`、`docs/03`、`docs/curriculum.md`。開發指令見本目錄 README「開發」。
 - 雲端環境跑 E2E：內建的 Chromium 版本和專案的 Playwright 不同，要在設定加 `launchOptions.executablePath: "/opt/pw-browsers/chromium"`（用暫時的設定檔，不要提交）；先跑 `npm run build:fixture`。
 - 證據位置：`docs/evidence/`（2026-11-14 以前的量測都是舊 Worker 網址）。
