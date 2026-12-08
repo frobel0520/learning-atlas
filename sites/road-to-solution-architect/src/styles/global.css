@@ -1,20 +1,22 @@
+/* 延續 nihongo-lab、Family 的暖紙色與金棕操作色。 */
 :root {
-	color-scheme: light dark;
-	--bg: #f7f7f5;
+	color-scheme: light;
+	--bg: #f8f6f0;
 	--surface: #ffffff;
-	--text: #1d1d1b;
-	--muted: #5c5c57;
-	--border: #dcdcd6;
-	--accent: #1f5fae;
-	--accent-soft: #e5eef9;
-	--good: #1d7a46;
-	--good-soft: #e3f3ea;
+	--text: #251f17;
+	--muted: #615648;
+	--border: #e5dbca;
+	--control-border: #8a7758;
+	--accent: #705022;
+	--accent-soft: #efe6d4;
+	--action: #d0b47c;
+	--action-hover: #c2a36a;
+	--on-action: #251f17;
+	--good: #0b6b5c;
+	--good-soft: #e2f1ed;
 	--warn: #8a5a00;
-	--warn-soft: #fbf0d9;
-	--bad: #a8322d;
-	--diagram-fill: #ffffff;
-	--diagram-accent-fill: #e5eef9;
-	--diagram-stroke: #5c5c57;
+	--warn-soft: #fff1d6;
+	--bad: #b3261e;
 	--radius: 10px;
 	--measure: 42rem;
 	--font: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
@@ -22,21 +24,22 @@
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--bg: #151514;
-		--surface: #1f1f1d;
-		--text: #ecece8;
-		--muted: #a9a9a2;
-		--border: #3a3a36;
-		--accent: #7fb0ec;
-		--accent-soft: #1c2c41;
-		--good: #6fcf97;
-		--good-soft: #17301f;
-		--warn: #f0c060;
-		--warn-soft: #3a2e14;
-		--bad: #f08a84;
-		--diagram-fill: #262624;
-		--diagram-accent-fill: #1c2c41;
-		--diagram-stroke: #a9a9a2;
+		color-scheme: dark;
+		--bg: #201e1a;
+		--surface: #2a261f;
+		--text: #f3eadc;
+		--muted: #c8bcaa;
+		--border: #4a4132;
+		--control-border: #9a825c;
+		--accent: #e2c58f;
+		--accent-soft: #3f3626;
+		--action: #d8ba81;
+		--action-hover: #e4c993;
+		--good: #5cc6ae;
+		--good-soft: #173530;
+		--warn: #f0c46a;
+		--warn-soft: #3a2f16;
+		--bad: #f29a92;
 	}
 }
 
@@ -114,12 +117,17 @@ button:focus-visible {
 	align-items: center;
 	min-height: 40px;
 	padding: 0.25rem 0.5rem;
+	border-radius: var(--radius);
 	color: var(--muted);
 	text-decoration: none;
 }
 
+.site-header nav a:not(.site-name):is(:hover, [aria-current="page"]) {
+	background: var(--accent-soft);
+	color: var(--accent);
+}
+
 .site-header nav a[aria-current="page"] {
-	color: var(--text);
 	font-weight: 600;
 }
 
@@ -181,18 +189,26 @@ h3 {
 	min-height: 44px;
 	padding: 0.5rem 1.1rem;
 	border-radius: var(--radius);
-	border: 1px solid var(--accent);
-	background: var(--accent);
-	color: var(--surface);
+	border: 1px solid var(--control-border);
+	background: var(--action);
+	color: var(--on-action);
 	font: inherit;
 	font-weight: 600;
 	cursor: pointer;
 	text-decoration: none;
 }
 
+.button:hover {
+	background: var(--action-hover);
+}
+
 .button.secondary {
 	background: transparent;
 	color: var(--accent);
+}
+
+.button.secondary:hover {
+	background: var(--accent-soft);
 }
 
 .badge {
@@ -371,31 +387,31 @@ h3 {
 
 /* 架構圖的顏色只用這些 class，深色模式跟著變。 */
 .d-box {
-	fill: var(--diagram-fill);
-	stroke: var(--diagram-stroke);
+	fill: var(--bg);
+	stroke: var(--muted);
 	stroke-width: 1.5;
 }
 
 .d-accent {
-	fill: var(--diagram-accent-fill);
+	fill: var(--accent-soft);
 	stroke: var(--accent);
 }
 
 .d-zone {
 	fill: none;
-	stroke: var(--diagram-stroke);
+	stroke: var(--muted);
 	stroke-width: 1.5;
 	stroke-dasharray: 6 4;
 }
 
 .d-line {
 	fill: none;
-	stroke: var(--diagram-stroke);
+	stroke: var(--muted);
 	stroke-width: 1.5;
 }
 
 .d-arrow {
-	fill: var(--diagram-stroke);
+	fill: var(--muted);
 }
 
 .d-text {
@@ -444,15 +460,19 @@ h3 {
 	font: inherit;
 	color: var(--text);
 	background: var(--bg);
-	border: 1px solid var(--border);
+	border: 1px solid var(--control-border);
 	border-radius: var(--radius);
 	padding: 0.6rem 0.9rem;
 	cursor: pointer;
 }
 
-.quiz-choice[aria-pressed="true"] {
+.quiz-choice:is(:hover, [aria-pressed="true"]) {
+	background: var(--accent-soft);
 	border-color: var(--accent);
-	border-width: 2px;
+}
+
+.quiz-choice[aria-pressed="true"] {
+	box-shadow: inset 0 0 0 1px var(--accent);
 }
 
 .quiz[data-answered="true"] .quiz-option[data-correct="true"] .quiz-choice {
