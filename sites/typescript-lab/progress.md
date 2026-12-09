@@ -12,10 +12,12 @@
 
 2026-12-01 以無頭 Chromium 驗收 10 章各第一題。涵蓋型別錯誤回饋、執行參考解法、重載保留草稿與完成狀態、Tab／Shift+Tab、執行快捷鍵、主要控件可存取名稱，以及 375px 章節選單的 Escape 與選章後焦點回復。以 `VITE_BASE_PATH=/learning-atlas/typescript-lab/ npm run build` 建置，再以 `CHROME_PATH=<Chromium 路徑> npm run test:browser` 重跑。
 
-仍待完成：其餘 30 題、真實手機與實際輔具驗收；Conditional Types、`infer`、Template Literal Types 等選修課程；學習紀錄跨裝置同步目前也未提供。
+2026-12-09 擴充本機無頭 Chromium 驗收至 10 章共 40 題。每題驗證章節練習選取、型別錯誤回饋、參考解法通關，以及重載保存草稿與完成狀態；保留 Tab／Shift+Tab、執行快捷鍵和 375px 模擬章節選單與焦點回復。正式子路徑建置及 `npm run check` 通過（89 項測試）。
+
+仍待完成：正式 Pages 對照、真實手機與實際輔具驗收；Conditional Types、`infer`、Template Literal Types 等選修課程；學習紀錄跨裝置同步目前也未提供。
 
 下一步：
 
-1. 擴大其餘題目、真實手機與輔具驗收，補上正式 Pages 的對照結果。
+1. 補上正式 Pages 的對照結果，並驗收真實手機與輔具。
 2. 視需求規劃並加入選修型別章節，再補齊對應測試與建置驗證。
 3. 邊界清楚的獨立工作優先交給 Luna，以節省 token；主 agent 負責整合與最終驗證。
