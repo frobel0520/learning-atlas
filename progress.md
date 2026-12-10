@@ -6,7 +6,7 @@
 
 ### TypeScript Lab
 
-- [ ] 【低】補做正式 Pages、手機真機與實際輔具驗收。40 題已通過本機 Chromium，鍵盤與 375px 章節選單回歸已有紀錄。[進度與驗收範圍](sites/typescript-lab/progress.md)
+- [ ] 【低】補做手機真機與實際輔具驗收。40 題、鍵盤與 375px 模擬章節選單已通過本機及正式 Pages 的 Chromium 驗收。[進度與驗收範圍](sites/typescript-lab/progress.md)
 - [ ] 【低】由 Owner 確認選修型別課程的範圍與驗收計畫，再決定是否加入教材。[子站進度](sites/typescript-lab/progress.md)
 
 ### SWE Trial（Road to Solution Architect）
