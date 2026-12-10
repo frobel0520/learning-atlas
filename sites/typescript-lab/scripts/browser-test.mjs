@@ -76,44 +76,50 @@ try {
   const chapterNav = page.getByRole('navigation', { name: '課程章節' });
   const result = page.getByRole('region', { name: '程式編輯與結果' });
   const runButton = result.getByRole('button', { name: '執行與檢查' });
+  assert.equal(chapters.length, 10);
+  assert.equal(chapters.flatMap((chapter) => chapter.lessons).length, 40);
+  const exerciseNav = page.getByRole('navigation', { name: '章節練習' });
   for (const chapter of chapters) {
-    const lesson = chapter.lessons[0];
     await chapterNav
       .getByRole('button', { name: chapter.title, exact: false })
       .click();
-    await page
-      .getByRole('heading', { name: lesson.title, exact: true })
-      .waitFor();
-    const input = editor(page);
-    await input.waitFor();
-    assert.equal(await page.locator('.editor-fallback').count(), 0);
+    for (const lesson of chapter.lessons) {
+      const step = exerciseNav.getByRole('button', { name: lesson.title });
+      await step.click();
+      assert.equal(await step.getAttribute('aria-current'), 'step');
+      await page
+        .getByRole('heading', { name: lesson.title, exact: true })
+        .waitFor();
+      const input = editor(page);
+      await input.waitFor();
+      assert.equal(await page.locator('.editor-fallback').count(), 0);
 
-    await input.focus();
-    await page.keyboard.press('Control+Home');
-    await page.keyboard.insertText('const browserProbe: number = "wrong";\n');
-    await page.keyboard.press(runShortcut);
-    await result.getByText('請先修正型別錯誤', { exact: true }).waitFor();
+      await input.focus();
+      await page.keyboard.press('Control+Home');
+      await page.keyboard.insertText('const browserProbe: number = "wrong";\n');
+      await page.keyboard.press(runShortcut);
+      await result.getByText('請先修正型別錯誤', { exact: true }).waitFor();
 
-    await page.getByRole('button', { name: '查看解答' }).click();
-    await page.getByRole('button', { name: '放入編輯器' }).click();
-    await runButton.click();
-    await result.getByText('全部通過，練習完成', { exact: true }).waitFor();
-    await page.getByText('練習已完成', { exact: true }).waitFor();
+      await page.getByRole('button', { name: '查看解答' }).click();
+      await page.getByRole('button', { name: '放入編輯器' }).click();
+      await runButton.click();
+      await result.getByText('全部通過，練習完成', { exact: true }).waitFor();
+      await page.getByText('練習已完成', { exact: true }).waitFor();
 
-    await page.reload();
-    await page
-      .getByRole('heading', { name: lesson.title, exact: true })
-      .waitFor();
-    await page.getByText('練習已完成', { exact: true }).waitFor();
-    await editor(page).focus();
-    await page.keyboard.press(runShortcut);
-    await result.getByText('全部通過，練習完成', { exact: true }).waitFor();
-    console.log(`PASS ${lesson.id} ${lesson.title}`);
+      await page.reload();
+      await page
+        .getByRole('heading', { name: lesson.title, exact: true })
+        .waitFor();
+      await page.getByText('練習已完成', { exact: true }).waitFor();
+      await editor(page).focus();
+      await page.keyboard.press(runShortcut);
+      await result.getByText('全部通過，練習完成', { exact: true }).waitFor();
+      console.log(`PASS ${lesson.id} ${lesson.title}`);
+    }
   }
   assert.deepEqual(errors, []);
   await desktop.close();
 
-  assert.equal(chapters.length, 10);
   const mobile = await browser.newContext({
     viewport: { width: 375, height: 812 },
     isMobile: true,
