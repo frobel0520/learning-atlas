@@ -48,6 +48,7 @@
 - [x] 【中】PWA 手機實機驗收：2026-11-20 Owner 用手機在新網址實測確認 OK（manifest、圖示、service worker 離線閱讀見 `docs/03` 第 12 節；E2E 驗過離線開單元頁）。
 - [x] 【中】Harbor 維護模式腳本：2026-11-20 使用者決定不接。本站是純靜態內容網站，沒有臨時下架或公告的需求；接了每頁最多多隱藏 800 ms（影響 LCP 門檻），CSP 也要開放 Harbor 網域。需要下架時用回滾部署（`docs/03` 第 7 節）。
 - [x] 【低】依賴稽核原有 10 個 moderate（eslint 依賴的 minimatch）：2026-11-10 改用 Oxlint、移除 ESLint 後，`npm audit` 為 0。
+- [ ] 【低】2026-12-13 astro 升 7.4.14，修掉動態標籤 XSS 與圖片端點兩個公告。仍有 4 個 moderate 來自 astro 內建 svgo 依賴的 css-what 7（需 8.1 以上）；astro 7.5.1 仍未換版。svgo 只在建置時處理本站自己的 SVG，輸入可信，等 astro 換版後再升。
 - [ ] 【低】決定第二階段的開放對象（只有擁有者，或任何 Google 帳號），以及登入同步的部署位置（共用 `github.io` 不能保存登入狀態，見 `docs/03` ADR-005）。
 
 ## 交接
