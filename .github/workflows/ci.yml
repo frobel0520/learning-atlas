@@ -24,7 +24,8 @@ jobs:
         shell: bash
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            CHANGED="sites/software-engineering-workshop sites/road-to-solution-architect sites/guardrail-workshop sites/AI-Agent-Tutorial sites/aws-lab sites/typescript-lab sites/golang-lab sites/fastapi-learning-lab"
+            # 每行一個子站並以 / 結尾，下面的 grep "^sites/<site>/" 才比對得到。
+            CHANGED=$(printf 'sites/%s/\n' software-engineering-workshop road-to-solution-architect guardrail-workshop AI-Agent-Tutorial aws-lab typescript-lab golang-lab fastapi-learning-lab)
           else
             CHANGED=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")
           fi
