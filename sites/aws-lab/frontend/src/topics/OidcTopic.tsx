@@ -38,9 +38,9 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
 
@@ -49,7 +49,7 @@ jobs:
         run: npm ci && npm run build
 
       # 版本以 action 的 README 為準；正式環境建議 pin 到 commit SHA
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: arn:aws:iam::123456789012:role/aws-lab-deploy
           role-session-name: aws-lab-deploy
